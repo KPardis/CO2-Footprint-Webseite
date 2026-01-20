@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CO₂-Emissionen</title>
+    <meta name="description" content="Vergleiche CO₂-Emissionen von Ländern und Unternehmen. Transparenz für Klimaschutz.">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    body {
+        font-family: system-ui;
+        margin: 3em auto;
+        max-width: 1200px;
+        padding: 0 1em;
+    }
+    header, footer {
+        background-color: #d7e2ea;
+        border-radius: 0.5em;
+        padding: 1em;
+        text-align: right;
+    }
+    /* Sidebar */   
+    main { display: flex; }
+    main nav.sidebar { 
+        background-color: #d5e4cc;
+        border-radius: 0.5em;
+        margin-right: 1em;
+        width: 150px;
+    }
+    main nav li { display: block; }
+    main nav ul { 
+        padding: 0;
+        list-style: none;
+        padding-left: 1em;
+    }
+    input {
+        width: 220px;
+        height: 45px;
+        font-size: 16px;
+    }
+    /* Standard: LRT -> links */
+    html[dir="ltr"] nav.sidebar { float: left; }
+    /* Für RTL-Sprachen: RTL -> rechts */
+    html[dir="rtl"] nav.sidebar { float: right; }
+
+    /* für Tabelle */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 0.5em;
+    }
+    /* Bildschirmgrößen */
+    @media screen and (max-width: 768px) {
+        main { flex-direction: column; }
+        nav.sidebar { margin-bottom: 1em; }    
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="d-flex align-items-center justify-content-between">
+            <!-- Logo links-->
+            <a href="index.html" class="me-3">
+                <img src="Logo.png" alt="CO2-Footprint Logo" height="60">
+            </a>
+            <!-- Suchfeld und Navigation rechts-->
+            <div class="d-flex align-items-center">
+                <form onsubmit="handleSearch(event); return false;" class="me-3">
+                    <input type="text" id="headerSearch" class="form-control" name="suche" placeholder="Suche">
+                </form>
+                <nav>
+                    <ul class="d-flex list-unstyled mb-0">
+                        <li class="me-3"><a href="daten.html" class="fs-5">Daten</a></li>
+                        <li class="me-3"><a href="kontakt.html" class="fs-5">Kontakt</a></li>
+                        <li><a href="deu.html" class="fs-5">DEU</a></li>
+                    </ul>
+                </nav>
+            </div> 
+        </div>
+    </header>
+
+    <main>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="Startseite.html">Startseite</a></li>
+                <li><a href="Themen.html">Themen</a></li>
+                <li><a href="Über uns.html">Über uns</a></li>
+            </ul>
+        </nav>
+        <section>   
+            <h1>Klimawandel</h1>
+            <p>Willkommen auf der CO₂-Footprint-Seite! Hier können Sie die CO₂-Emissionen verschiedener Länder und Unternehmen vergleichen. Unser Ziel ist es, Transparenz zu schaffen und das Bewusstsein für den Klimaschutz zu fördern.</p>
+                
+            <h2>CO₂-Emissionen von Unternehmen</h2>
+            <p>In folgenden Tabelle sind die weltweit Top 10 Unternehmen mit der meisten CO₂-Emissionen aufgelistet</p> 
+            <input type="text" id="filterInput" placeholder="filtern">
+            <div class="table-wrapper">
+                <table id="co2Table">
+                        <thead>
+                            <tr>     
+                                <th onclick="sortTable(0)">Unternehmen ▲▼</th>
+                                <th onclick="sortTable(1)">Land ▲▼</th>
+                                <th>CO₂-Emissionen in MtCO₂ </th>
+                                <th>Anteil an globalen Emissionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Saudi Aramaco</td>
+                                <td>Saudi Arabien</td>
+                                <td>1,703</td>
+                                <td>4,51%</td>
+                            </tr>
+                            <tr>
+                                <td>Coal India</td>
+                                <td>Indien</td>
+                                <td>1,391</td>
+                                <td>3,68%</td>
+                            </tr>
+                            <tr>
+                                <td>CHN Energy</td>
+                                <td>China</td>
+                                <td>1,378</td>
+                                <td>3,65%</td>
+                            </tr>
+                            <tr>
+                                <td>Jinneng Group</td>
+                                <td>China</td>
+                                <td>1,103</td>
+                                <td>2,92%</td>
+                            </tr>
+                            <tr>
+                                <td>National Iranian Oil Company</td>
+                                <td>Iran</td>
+                                <td>1,095</td>
+                                <td>2,90%</td>
+                            </tr>
+                            <tr>
+                                <td>China (Cement)</td>
+                                <td>China</td>
+                                <td>1,050</td>
+                                <td>2,78%</td>
+                            </tr>
+                            <tr>
+                                <td>Gazprom</td>
+                                <td>Russland</td>
+                                <td>938</td>
+                                <td>2,48%</td>
+                            </tr>
+                            <tr>
+                                <td>Rosneft</td>
+                                <td>Russland</td>
+                                <td>728</td>
+                                <td>1,93%</td>
+                            </tr>
+                            <tr>
+                                <td>Shandong Energy</td>
+                                <td>China</td>
+                                <td>654</td>
+                                <td>1,73%</td>
+                            </tr>
+                            <tr>
+                                <td>China National Petroleum Corporation</td>
+                                <td>China</td>
+                                <td>642</td>
+                                <td>1,70%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
+            
+            <h3>CO₂-Emissionen je Einwohner</h3>
+            <p>Der CO₂-Verbrauch je Einwohner im Jahr 2024. In rot ist Deutschland makiert.</p>
+            <img src="CO2_Schornsteine.gif" 
+                alt="CO2 Emissionen Länder"
+                width="800"
+                height="500"> 
+            </section>
+
+            <script>
+                // Tabelle sortieren
+                function sortTable(n) {
+                var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+                table = document.getElementById("co2Table");
+                switching = true;
+                dir = "asc"; 
+                while (switching) {
+                    switching = false;
+                    rows = table.rows;
+                    for (i = 1; i < (rows.length - 1); i++) {
+                        shouldSwitch = false;
+                        x = rows[i].getElementsByTagName("TD")[n];
+                        y = rows[i + 1].getElementsByTagName("TD")[n];
+                        if (dir == "asc") {
+                            if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                                shouldSwitch= true;
+                                break;
+                            }
+                        } else if (dir == "desc") {
+                            if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                                shouldSwitch= true;
+                                break;
+                            }
+                        }
+                    }
+                    if (shouldSwitch) {
+                        rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                        switching = true;
+                        switchcount ++;      
+                    } else {
+                        if (switchcount == 0 && dir == "asc") {
+                            dir = "desc";
+                            switching = true;
+                        }
+                    }
+                }
+            }
+            // Tabelle filtern
+            document.getElementById('filterInput').addEventListener('keyup', function() {
+                var filter = this.value.toUpperCase();
+                var rows = document.getElementById("co2Table").getElementsByTagName("tr");
+                for (var i = 1; i < rows.length; i++) {
+                    var td = rows[i].getElementsByTagName("td");
+                    var showRow = false;
+                    for (var j = 0; j < td.length; j++) {
+                        if (td[j] && td[j].innerHTML.toUpperCase().indexOf(filter) > -1) {
+                            showRow = true;
+                            break;
+                        }
+                    }
+                    rows[i].style.display = showRow ? "" : "none";
+                }
+            });
+        </script>
+    </main>
+    
+    <!-- XSS-Fix-->
+    <script>
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = document.getElementById('headerSearch').value.trim();
+        const safeQuery = query.replace(/[<>]/g, '').replace(/&/g, '&amp;');
+        alert('Suche: ' + safeQuery);
+    }
+    </script>
+
+    <footer>
+        <div class="d-flex justify-content-end gap-3">
+            <a href="datenschutz.html" class="text-decoration-none fs-5">Datenschutz</a>
+            <a href="impressum.html" class="text-decoration-none fs-5">Impressum</a>
+        </div>
+    </footer>
+</html>
